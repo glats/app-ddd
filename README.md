@@ -21,8 +21,7 @@ internal/
 ```
 
 Domain code uses only the standard library. Repository interfaces live in `internal/adapter/repository.go`;
-application code may import that contracts-only package, never concrete adapter subpackages. Only the entrypoint
-assembles infrastructure. `task lint` enforces these boundaries with depguard.
+application code may import that contracts-only package, never concrete adapter subpackages. Only the entrypoint assembles infrastructure. `task lint` enforces these boundaries with `ddd-linter`.
 
 The conceptual architecture reference is [Go With The Domain](https://threedots.tech/go-with-the-domain/).
 Apply its domain-focused, pragmatic approach without adding patterns that the application does not need.
@@ -32,7 +31,7 @@ The helper selects JSON or readable text and applies the same minimum level to z
 
 ## Run the example
 
-Go 1.25.8 or newer is required. The example wires an in-memory repository into a job:
+Go 1.27.4 or newer is required. The example wires an in-memory repository into a job:
 
 ```sh
 go test -run Example_helloJob -v ./internal/port
@@ -41,7 +40,7 @@ go test -run Example_helloJob -v ./internal/port
 ## Repository contract
 
 Implement `adapter.UserRepository` in `internal/adapter/<technology>` and pass it to `service.NewApp`.
-Add a depguard rule for that implementation's dependencies.
+Add any intentional sibling-adapter or import exceptions to `.ddd-linter.yml` only when required.
 
 - Every method receives `context.Context` first and preserves errors.
 - Missing records return `user.NotFoundError`; duplicate IDs/emails return `user.AlreadyExistsError`.

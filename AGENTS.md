@@ -14,7 +14,7 @@ Keep the domain independent of infrastructure. This project contains no executab
 - Service: assembles application handlers, not infrastructure connections.
 - Common helpers: standard library, local trace context and zerolog.
 
-Depguard enforces these boundaries. Do not weaken them to make a check pass.
+`ddd-linter` (`make lint`) enforces these boundaries. Do not weaken them to make a check pass.
 
 ## Implementation
 
