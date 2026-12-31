@@ -27,7 +27,7 @@ The conceptual architecture reference is [Go With The Domain](https://threedots.
 Apply its domain-focused, pragmatic approach without adding patterns that the application does not need.
 
 Configure process logging through `internal/common/logger.Configure(level, pretty, output)` from the entrypoint.
-The helper selects JSON or readable text and applies the same minimum level to zerolog and slog.
+The helper selects JSON or readable text and applies the same minimum level to slog.
 
 ## Run the example
 

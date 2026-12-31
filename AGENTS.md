@@ -12,7 +12,7 @@ Keep the domain independent of infrastructure. This project contains no executab
 - Application: adapter-root contracts, domain and common helpers; no concrete adapter subpackages.
 - Transport ports: application and domain.
 - Service: assembles application handlers, not infrastructure connections.
-- Common helpers: standard library, local trace context and zerolog.
+- Common helpers: standard library and local trace context.
 
 `ddd-linter` (`make lint`) enforces these boundaries. Do not weaken them to make a check pass.
 

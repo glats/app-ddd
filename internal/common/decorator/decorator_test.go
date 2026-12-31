@@ -3,11 +3,10 @@ package decorator
 import (
 	"context"
 	"errors"
+	"log/slog"
 	"os"
 	"testing"
 
-	"github.com/rs/zerolog"
-	"github.com/rs/zerolog/log"
 	"github.com/stretchr/testify/assert"
 
 	"app.ddd/internal/common/metric"
@@ -16,7 +15,7 @@ import (
 var _ MetricsClient = metric.NoOp{}
 
 func TestMain(m *testing.M) {
-	log.Logger = zerolog.Nop()
+	slog.SetDefault(slog.New(slog.DiscardHandler))
 	os.Exit(m.Run())
 }
 
